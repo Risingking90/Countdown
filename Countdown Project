@@ -1,0 +1,61 @@
+
+1) let oneTimeTasks = [];
+let monitoringTaskId = null;
+let countdownTaskId = null;
+
+
+2) function addOneTimeTask(func, delay) {
+  oneTimeTasks.push({ func, delay });
+}
+
+
+3) function runOneTimeTasks() {
+  oneTimeTasks.forEach(task => {
+    setTimeout(task.func, task.delay);
+  });
+}
+
+
+4) function startMonitoring() {
+  console.log("...Starting continuous monitoring...");
+  monitoringTaskId = setInterval(() => {
+    console.log("Monitoring: Fuel system nominal. Oxygen levels stable.");
+  }, 2000); // Prints every 2 seconds
+}
+
+
+5) function stopMonitoring() {
+  if (monitoringTaskId) {
+    clearInterval(monitoringTaskId);
+    console.log("...Monitoring stopped.");
+  }
+}
+
+
+6) function startCountdown(duration) {
+  let timeLeft = duration;
+  console.log(`Starting countdown: ${timeLeft} seconds...`);
+  
+  countdownTaskId = setInterval(() => {
+    if (timeLeft > 0) {
+      console.log(`T-minus: ${timeLeft} seconds`);
+      timeLeft--;
+    } else {
+      console.log("LIFTOFF! 🚀");
+      clearInterval(countdownTaskId);
+    }
+  }, 1000); // Decreases every second
+}
+
+
+7) console.log("--- Mission Control Simulation ---");
+
+
+addOneTimeTask(() => console.log("Task 1: System Check Initiated."), 1000);
+addOneTimeTask(() => console.log("Task 2: Fueling Complete."), 3000);
+addOneTimeTask(() => startMonitoring(), 4000); // Starts monitoring after 4s
+addOneTimeTask(() => stopMonitoring(), 10000); // Stops monitoring after 10s
+addOneTimeTask(() => startCountdown(5), 11000); // Starts 5s countdown after 11s
+
+
+8) runOneTimeTasks();
